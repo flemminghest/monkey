@@ -1,6 +1,6 @@
-# Onkey VS. Monkey
+# Onkey VS. Fif
 
-Et redigerbart browserprojekt med 16 år og fire genbrugelige spiltyper. År 2011 er en prolog. Monkey antages født i 2012. Vækstanimationen findes på intro.html.
+Et redigerbart browserprojekt med 16 år og fire genbrugelige spiltyper. År 2011 er en prolog. Fif antages født i 2012. Introen findes på intro.html og vækstanimationen på growth.html.
 
 ## Prøv lokalt
 Åbn index.html i en browser. For at teste som hjemmeside kan du køre `python3 -m http.server 8000` i denne mappe og åbne http://localhost:8000.
@@ -16,7 +16,7 @@ Projektet kræver ingen installation eller build. Git er versionshistorik. GitHu
 Et år kan linkes med `?year=2020`. På en anden hjemmeside kan spillet indlejres med en iframe, når hosting og den anden sides sikkerhedsregler tillader det.
 
 ```html
-<iframe src="https://DIT-DOMÆNE/?year=2020" title="Onkey VS. Monkey" width="100%" height="850" loading="lazy"></iframe>
+<iframe src="https://DIT-DOMÆNE/?year=2020" title="Onkey VS. Fif" width="100%" height="850" loading="lazy"></iframe>
 ```
 
 For læsning af data fra en anden hjemmesides JavaScript kræves passende CORS-headere på det hostede endpoint. Denne prototype har ingen fælles database, login eller serverbaseret editor. Hvis redigering direkte på den offentlige adresse skal deles med alle, bør der tilføjes en beskyttet editor og database.

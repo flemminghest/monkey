@@ -1,78 +1,17 @@
 <!doctype html>
-<html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onkey VS. Monkey – animation</title>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Onkey VS. Fif · Intro</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#10152b;color:#fff;font:16px system-ui,sans-serif;display:grid;min-height:100vh;place-items:center}main{width:min(1200px,100%);padding:16px}canvas{width:100%;display:block;border-radius:20px;box-shadow:0 12px 40px #0006}section{display:flex;align-items:center;gap:14px;padding:18px 4px;flex-wrap:wrap}button{background:#ffcf47;color:#231745;border:0;border-radius:30px;font-weight:800;padding:12px 22px;cursor:pointer}input{flex:1;min-width:100px;accent-color:#ffc944}output{min-width:115px;font-weight:700}p{color:#c6cbea;margin:0 4px 12px;font-size:14px}
-</style>
-<main><canvas id="scene" width="1200" height="650"></canvas><section><button id="play">Pause</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tid på tidslinjen"><output id="year"></output></section><p>Monkey vokser og rejser sig langs tidslinjen. Onkey dukker op til sidst. Brug skyderen til at se hvert trin.</p></main>
+*{box-sizing:border-box}body{margin:0;background:#100d2b;color:white;font:16px system-ui,sans-serif;overflow:hidden}.stage{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#197fda}.art{position:absolute;inset:0;background:url(board.png) center center/contain no-repeat;transform-origin:center;animation:camera 8s ease-in-out both}.backdrop{position:absolute;inset:0;background:linear-gradient(180deg,#13134320,transparent 25%,transparent 68%,#130e3c88);pointer-events:none}.tag{position:absolute;top:69%;padding:8px 18px;border:2px solid #fff9;border-radius:20px;font-size:clamp(18px,3vw,42px);font-weight:1000;letter-spacing:.04em;text-shadow:0 2px 3px #381840;box-shadow:0 5px 0 #0005;animation:tag 8s both}.fif{left:10%;background:linear-gradient(#ff75ba,#b52e82);animation-delay:1s}.onkey{right:8%;background:linear-gradient(#54baff,#3159c7);animation-delay:2.2s}.caption{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:clamp(18px,3vw,42px);font-weight:1000;color:#ffe46e;text-shadow:0 3px 0 #743849,0 6px 12px #29143e;animation:caption 8s both}.controls{position:absolute;right:16px;top:16px;display:flex;gap:8px;z-index:3}button,a{font:800 15px system-ui;border:0;border-radius:24px;padding:12px 18px;background:#ffcf47;color:#30204c;cursor:pointer;text-decoration:none;box-shadow:0 3px #aa7422}.spark{position:absolute;left:var(--x);top:var(--y);color:#ffe66c;font-size:var(--s);animation:twinkle 1.8s var(--d) ease-in-out infinite;pointer-events:none}.progress{position:absolute;bottom:0;left:0;height:5px;width:100%;background:#ffffff33}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ff4a99,#ffe24c,#3ef0bb);animation:progress 8s linear both}
+@keyframes camera{0%{transform:scale(1.12);filter:brightness(.7)}25%{filter:brightness(1)}70%,100%{transform:scale(1)}}@keyframes tag{0%,8%{opacity:0;transform:translateY(25px) scale(.8)}15%,82%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0}}@keyframes caption{0%,55%{opacity:0;transform:translate(-50%,15px)}68%,92%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(30deg)}}@keyframes progress{from{width:0}to{width:100%}}
+@media(max-aspect-ratio:16/9){.art{background-size:contain;background-color:#258cd7}.tag{top:calc(50% + 13vw)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.tag,.caption{opacity:1}}
+</style></head>
+<body><main class="stage"><div class="art"></div><div class="backdrop"></div><div class="tag fif">FIF</div><div class="tag onkey">ONKEY</div><div class="caption">Tid til eventyr!</div><div id="sparks"></div><div class="controls"><button id="replay">↻ Gentag</button><button id="skip">Til spillepladen →</button></div><div class="progress"><i></i></div></main>
 <script>
-const c=document.getElementById('scene'),g=c.getContext('2d'),seek=document.getElementById('seek'),play=document.getElementById('play'),year=document.getElementById('year');
-const clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,t)=>a+(b-a)*t, smooth=x=>(x=clamp(x),x*x*(3-2*x));
-function ellipse(x,y,rx,ry,col,rot=0){g.beginPath();g.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),rot,0,Math.PI*2);g.fillStyle=col;g.fill()}
-function grad(x,y,r,a,b){let q=g.createRadialGradient(x-r*.35,y-r*.4,r*.05,x,y,r);q.addColorStop(0,a);q.addColorStop(1,b);return q}
-function round(x,y,w,h,r,col){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=col;g.fill()}
-function line(points,col,w){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke()}
-function star(x,y,r,col){g.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,s=i%2?r*.48:r;g.lineTo(x+Math.cos(a)*s,y+Math.sin(a)*s)}g.closePath();g.fillStyle=col;g.fill()}
-function island(x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#9870a2';g.beginPath();g.moveTo(-86,0);g.lineTo(-54,62);g.lineTo(0,105);g.lineTo(64,49);g.lineTo(88,0);g.fill();g.fillStyle='#ae83aa';g.beginPath();g.moveTo(-50,0);g.lineTo(0,105);g.lineTo(22,0);g.fill();ellipse(0,0,90,20,grad(0,0,90,'#b5f875','#48a961'));for(let i=-1;i<=1;i++){let xx=i*45,yy=-20-Math.cos(i*2)*9;round(xx-5,yy,10,26,4,'#a8754d');ellipse(xx,yy-8,20,19,grad(xx,yy-8,22,'#bbf56d','#3cae70'))}g.restore()}
-function background(){
-let sky=g.createLinearGradient(0,0,0,650);sky.addColorStop(0,'#197be0');sky.addColorStop(.52,'#67d6fb');sky.addColorStop(1,'#c4f5ef');g.fillStyle=sky;g.fillRect(0,0,1200,650);
-for(let [x,y,s] of [[90,135,1],[420,100,.7],[790,165,1.1],[1100,95,.8],[220,265,.65]]){g.save();g.translate(x,y);g.scale(s,s);for(let [a,b,r] of [[-38,4,19],[-14,-8,27],[15,-4,23],[39,6,16]])ellipse(a,b,r,r*.75,'#ffffffb0');g.restore()}
-island(100,320,.82);island(385,242,.85);island(780,285,1.1);island(1100,230,.9);
-for(let [x,y] of [[220,135],[560,193],[950,130],[1020,345],[540,300]]){star(x,y,12,'#ffdf59');star(x-2,y-3,7,'#fff0a0')}
-for(let i=0;i<17;i++){let x=i*78-20;ellipse(x,620+(i%3)*13,70,43,grad(x,620,74,'#b4f56b','#38a56a'))}
-}
-function ruler(){
-let q=g.createLinearGradient(30,0,1170,0);['#ff3159','#ff8a2c','#ffe337','#59df58','#19d9d3','#307afa','#8c43ee','#ff3d9f'].forEach((v,i,a)=>q.addColorStop(i/(a.length-1),v));
-round(24,449,1152,108,23,'#594079');round(24,440,1152,103,23,q);
-round(28,438,1144,17,8,'#ffffff55');
-for(let i=0;i<=75;i++){let x=65+i*1070/75;line([[x,455],[x,i%5===0?475:465]],'#ffffffcf',i%5===0?3:1.5)}
-for(let i=0;i<16;i++){let x=65+i*1070/15;g.textAlign='center';g.font='800 19px system-ui';g.fillStyle='#38204e';g.fillText(2011+i,x+1,508+2);g.fillStyle='white';g.fillText(2011+i,x,508)}
-}
-const skin=()=>grad(-4,-5,36,'#ffe0b9','#d08c65'), hair=()=>grad(-8,-8,53,'#bf8754','#684026'), cloth=()=>grad(-7,-6,38,'#fff8df','#cfc0a4'), pants=()=>grad(-5,-5,34,'#906341','#51311f');
-function head(x,y,hat,man=false){
-g.save();g.translate(x,y);
-if(!man){ellipse(-10,15,28,40,hair(),-.18);ellipse(-23,25,11,30,hair(),.27)}
-ellipse(0,0,25,30,skin());ellipse(-24,4,6,9,skin());ellipse(24,4,6,9,skin());
-ellipse(-9,-2,4,6,'#38241e');ellipse(10,-2,4,6,'#38241e');ellipse(-10,-4,1.5,2,'white');ellipse(9,-4,1.5,2,'white');
-line([[-15,-12],[-7,-14]],'#62412b',2.4);line([[5,-14],[14,-12]],'#62412b',2.4);
-ellipse(1,5,4,3,'#d99a76');g.beginPath();g.arc(1,10,8,.35,2.7);g.strokeStyle='#9f5949';g.lineWidth=2;g.stroke();
-if(man){ellipse(0,16,16,7,'#76503b55');ellipse(0,-24,27,15,'#26324b');ellipse(15,-19,23,5,'#18243d')}
-else if(hat){ellipse(0,-23,41,9,grad(0,-23,44,'#a36b36','#5b321e'));round(-23,-46,46,24,11,grad(0,-40,35,'#b87a3d','#653c23'));round(-23,-29,46,6,3,'#59331e')}
-else ellipse(-2,-24,22,10,hair());
-g.restore()
-}
-// Joint positions are interpolated in local character coordinates, feet anchored to y=0.
-const poses=[
-{hip:[-17,-27],shoulder:[15,-39],head:[31,-57],knee:[-35,-9],foot:[-49,-3],knee2:[-9,-8],foot2:[-24,-3],elbow:[23,-20],hand:[35,-3],elbow2:[11,-19],hand2:[18,-3]},
-{hip:[-9,-39],shoulder:[6,-66],head:[16,-89],knee:[-1,-14],foot:[-20,-3],knee2:[18,-24],foot2:[29,-3],elbow:[19,-47],hand:[29,-30],elbow2:[-3,-47],hand2:[8,-32]},
-{hip:[0,-62],shoulder:[0,-107],head:[0,-136],knee:[-9,-31],foot:[-13,-3],knee2:[12,-32],foot2:[17,-3],elbow:[-17,-82],hand:[-20,-59],elbow2:[18,-83],hand2:[20,-59]}
-];
-function character(x,y,scale,t,man=false){
-let a,b,u;if(man){a=b=poses[2];u=0}else if(t<.38){a=b=poses[0];u=0}else if(t<.65){a=poses[0];b=poses[1];u=smooth((t-.38)/.27)}else{a=poses[1];b=poses[2];u=smooth((t-.65)/.25)}
-let p={};for(let k in a)p[k]=[mix(a[k][0],b[k][0],u),mix(a[k][1],b[k][1],u)];
-let wave=Math.sin(t*90)* (1-smooth((t-.78)/.18));p.foot[0]+=wave*5;p.hand2[0]-=wave*5;
-ellipse(x,y+3,33*scale,7*scale,'#2c174655');
-g.save();g.translate(x,y);g.scale(scale,scale);
-let top=man?'#647fa4':cloth();
-line([p.hip,p.knee2,p.foot2],'#51351f',13);ellipse(p.foot2[0]+5,p.foot2[1],11,5,'#684329');
-line([p.hip,p.knee,p.foot],man?'#29354a':pants(),15);ellipse(p.foot[0]+5,p.foot[1],12,6,man?'#29334b':'#724729');
-line([p.shoulder,p.elbow2,p.hand2],man?'#536e92':'#c6b79e',10);ellipse(...p.hand2,5,6,skin());
-line([p.hip,p.shoulder],top,man?36:25);
-line([p.shoulder,p.elbow,p.hand],top,11);ellipse(...p.hand,5.5,6.5,skin());
-head(...p.head,t>.82||man,man);g.restore()
-}
-function draw(t){background();ruler();
-// Title plaque
-g.textAlign='center';g.font='1000 48px system-ui';g.lineWidth=9;g.strokeStyle='#52325b';g.strokeText('Onkey VS. Monkey',600,60);g.fillStyle='#ffe267';g.fillText('Onkey VS. Monkey',600,60);
-let x=130+850*t,scale=mix(.66,1.32,smooth(t));character(x,440,scale,t);
-let reveal=smooth((t-.88)/.12);if(reveal>0){g.save();g.globalAlpha=reveal;character(1090,440,1.2*reveal,1,true);g.font='800 17px system-ui';g.fillStyle='white';g.strokeStyle='#51335c';g.lineWidth=4;g.strokeText('Onkey',1090,245);g.fillText('Onkey',1090,245);g.restore()}
-let age=Math.min(14,Math.floor(t*14.999)),yr=2012+age;
-round(30,575,255,42,18,'#26214cc9');g.fillStyle='white';g.textAlign='left';g.font='700 18px system-ui';g.fillText('Monkey · '+yr+' · '+age+' år',46,602);
-year.textContent=yr+' · '+age+' år';
-}
-let t=0,playing=true,last=performance.now(),hold=0;
-function frame(now){let dt=Math.min(.05,(now-last)/1000);last=now;if(playing){if(t<1)t=Math.min(1,t+dt/12);else{hold+=dt;if(hold>2.5){t=0;hold=0}}seek.value=Math.round(t*1000)}draw(t);requestAnimationFrame(frame)}
-play.onclick=()=>{playing=!playing;play.textContent=playing?'Pause':'Afspil';if(playing&&t===1){t=0;hold=0}};
-seek.oninput=()=>{t=+seek.value/1000;playing=false;play.textContent='Afspil';hold=0};
-requestAnimationFrame(frame);
-</script></html>
+const params=new URLSearchParams(location.search);
+function finish(){try{sessionStorage.setItem('onkey-fif-intro-seen','1')}catch{}location.replace('index.html')}
+document.getElementById('skip').onclick=finish;
+document.getElementById('replay').onclick=()=>location.reload();
+for(let i=0;i<22;i++){let s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.setProperty('--x',((i*37+7)%96)+'%');s.style.setProperty('--y',((i*23+14)%83)+'%');s.style.setProperty('--s',(10+i%4*5)+'px');s.style.setProperty('--d',(i%7*.19)+'s');document.getElementById('sparks').append(s)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(finish,8000);
+</script></body></html>

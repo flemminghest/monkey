@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Onkey VS. Monkey · Spilleplade</title><link rel="stylesheet" href="board.css"></head>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Onkey VS. Fif · Spilleplade</title><link rel="stylesheet" href="board.css"></head>
 <body><main>
 <div class="board" aria-label="Spilleplade med tidslinje">
-<img src="board.png" alt="Farverig eventyrverden med Monkey, en abe og en 3D-tidslinje fra 2011 til 2026" width="1672" height="941">
+<img src="board.png" alt="Farverig eventyrverden med Fif, Onkey og en 3D-tidslinje fra 2011 til 2026" width="1672" height="941">
 <div id="years" class="years" aria-label="Vælg år"></div>
 <div class="marker" id="marker" aria-hidden="true">★</div>
 </div>
@@ -10,6 +10,6 @@
 <div class="info"><div class="eyebrow" id="label">ÅR 2011</div><h1 id="title">Tidsporten</h1><p id="description"></p></div>
 <div class="actions"><button id="prev" aria-label="Forrige år">←</button><button id="next" aria-label="Næste år">→</button><a id="launch" class="launch" href="game.html?year=2011">Spil minispil ▶</a></div>
 </section>
-<nav class="links"><a href="intro.html">Se vækstanimationen</a><a href="game.html?edit=1">Rediger minispil</a></nav>
+<nav class="links"><a href="intro.html">Se introen</a><a href="growth.html">Se vækstanimationen</a><a href="game.html?edit=1">Rediger minispil</a></nav>
 <p class="hint">Vælg et år direkte på linealen, eller brug pilene til at flytte brikken.</p>
-</main><script src="games.js"></script><script src="board.js"></script></body></html>
+</main><script>try{if(!sessionStorage.getItem("onkey-fif-intro-seen"))location.replace("intro.html?from=board")}catch{}</script><script src="games.js"></script><script src="board.js"></script></body></html>
