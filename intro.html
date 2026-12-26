@@ -1,17 +1,38 @@
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Onkey VS. Monkey · Intro</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#100d2b;color:white;font:16px system-ui,sans-serif;overflow:hidden}.stage{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#197fda}.art{position:absolute;inset:0;background:url(board.png) center center/contain no-repeat;transform-origin:center;animation:camera 8s ease-in-out both}.backdrop{position:absolute;inset:0;background:linear-gradient(180deg,#13134320,transparent 25%,transparent 68%,#130e3c88);pointer-events:none}.tag{position:absolute;top:69%;padding:8px 18px;border:2px solid #fff9;border-radius:20px;font-size:clamp(18px,3vw,42px);font-weight:1000;letter-spacing:.04em;text-shadow:0 2px 3px #381840;box-shadow:0 5px 0 #0005;animation:tag 8s both}.fif{left:10%;background:linear-gradient(#ff75ba,#b52e82);animation-delay:1s}.onkey{right:8%;background:linear-gradient(#54baff,#3159c7);animation-delay:2.2s}.caption{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:clamp(18px,3vw,42px);font-weight:1000;color:#ffe46e;text-shadow:0 3px 0 #743849,0 6px 12px #29143e;animation:caption 8s both}.controls{position:absolute;right:16px;top:16px;display:flex;gap:8px;z-index:3}button,a{font:800 15px system-ui;border:0;border-radius:24px;padding:12px 18px;background:#ffcf47;color:#30204c;cursor:pointer;text-decoration:none;box-shadow:0 3px #aa7422}.spark{position:absolute;left:var(--x);top:var(--y);color:#ffe66c;font-size:var(--s);animation:twinkle 1.8s var(--d) ease-in-out infinite;pointer-events:none}.progress{position:absolute;bottom:0;left:0;height:5px;width:100%;background:#ffffff33}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ff4a99,#ffe24c,#3ef0bb);animation:progress 8s linear both}
-@keyframes camera{0%{transform:scale(1.12);filter:brightness(.7)}25%{filter:brightness(1)}70%,100%{transform:scale(1)}}@keyframes tag{0%,8%{opacity:0;transform:translateY(25px) scale(.8)}15%,82%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0}}@keyframes caption{0%,55%{opacity:0;transform:translate(-50%,15px)}68%,92%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(30deg)}}@keyframes progress{from{width:0}to{width:100%}}
-@media(max-aspect-ratio:16/9){.art{background-size:contain;background-color:#258cd7}.tag{top:calc(50% + 13vw)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.tag,.caption{opacity:1}}
-</style></head>
-<body><main class="stage"><div class="art"></div><div class="backdrop"></div><div class="tag fif">MONKEY</div><div class="tag onkey">ONKEY</div><div class="caption">Tid til eventyr!</div><div id="sparks"></div><div class="controls"><button id="replay">↻ Gentag</button><button id="skip">Til spillepladen →</button></div><div class="progress"><i></i></div></main>
-<script>
-const params=new URLSearchParams(location.search);
-function finish(){try{sessionStorage.setItem('onkey-monkey-intro-seen','1')}catch{}location.replace('index.html')}
-document.getElementById('skip').onclick=finish;
-document.getElementById('replay').onclick=()=>location.reload();
-for(let i=0;i<22;i++){let s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.setProperty('--x',((i*37+7)%96)+'%');s.style.setProperty('--y',((i*23+14)%83)+'%');s.style.setProperty('--s',(10+i%4*5)+'px');s.style.setProperty('--d',(i%7*.19)+'s');document.getElementById('sparks').append(s)}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(finish,8000);
-</script></body></html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onkey VS. Monkey · Intro</title>
+<link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="intro" id="intro" aria-label="Onkey VS. Monkey intro">
+  <div class="world" aria-hidden="true"></div>
+  <div class="sunlight" aria-hidden="true"></div>
+  <div class="rays" aria-hidden="true"></div>
+  <header class="logo" aria-label="Onkey VS. Monkey">
+    <div class="rainbow"></div>
+    <div class="logotype"><span class="star">★</span><span class="name">Onkey</span><span class="vs">VS.</span><span class="name monkey-name">Monkey</span><span class="star">★</span></div>
+  </header>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="cast" aria-hidden="true">
+    <div class="arrival" id="arrival">
+      <img class="person left" src="intro-art/onkey.png" alt="">
+      <img class="person right" src="intro-art/monkey.png" alt="">
+    </div>
+    <img class="pose high" id="high" src="intro-art/high-five.png" alt="">
+    <img class="pose hug" id="hug" src="intro-art/hug.png" alt="">
+    <div class="impact" id="impact">✦</div>
+  </div>
+  <div class="message" id="message" aria-live="polite"></div>
+  <div class="controls">
+    <button id="sound" type="button" aria-pressed="false">🔇 Slå lyd til</button>
+    <button id="replay" type="button">↻ Gentag</button>
+    <button id="skip" type="button">Til spillepladen →</button>
+  </div>
+  <div class="progress"><i id="progress"></i></div>
+</main>
+<script src="intro.js"></script>
+</body>
+</html>
