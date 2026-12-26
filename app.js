@@ -92,3 +92,4 @@ $('import').onchange=async e=>{
 };
 $('reset').onclick=()=>{if(!confirm('Gendan standardspillene i denne browser?'))return;games=copy(DEFAULT_GAMES);write(storeKey,games);select(selected);loadEditor();$('editStatus').textContent='Standardspillene er gendannet.'};
 select(selected,false);
+if(new URLSearchParams(location.search).get('edit')==='1')$('editorToggle').click();
