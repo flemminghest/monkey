@@ -42,3 +42,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff4b9d,#ffe34d,#45f4cb)}
 @media(max-width:600px){.cast{height:42%;bottom:19%}.logo{top:8%}.controls{left:6px;right:6px;justify-content:center;bottom:10px;gap:4px}button{padding:7px 9px}.message{bottom:15%}.enter .left{left:9%}.enter .right{right:9%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rays{display:none}}
+/* Keep the bright face of the sign clear against its dark outline. */
+.name{ text-shadow:none; -webkit-text-stroke:.035em #754021; filter:drop-shadow(0 .07em 0 #70351c) }
+.logotype{font-size:clamp(34px,7.5vw,120px)}
+@media(max-width:600px){.logotype{font-size:8.4vw}.logo{top:5%}}
