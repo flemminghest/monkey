@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Onkey VS. Fif</title><link rel="stylesheet" href="style.css"></head>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Onkey VS. Monkey</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<a class="back-board" href="index.html">← Tilbage til spillepladen</a><header><div class="eyebrow">FIFS GAME · TIDSEVENTYR</div><h1>Onkey <span>VS.</span> Fif</h1><p>Vælg et år, og spil dig gennem historien. <a href="growth.html">Se vækstanimationen</a></p></header>
+<a class="back-board" href="index.html">← Tilbage til spillepladen</a><header><div class="eyebrow">FIFS GAME · TIDSEVENTYR</div><h1>Onkey <span>VS.</span> Monkey</h1><p>Vælg et år, og spil dig gennem historien. <a href="growth.html">Se vækstanimationen</a></p></header>
 <nav id="timeline" aria-label="Vælg år"></nav>
 <div class="layout"><article class="card"><div class="meta" id="meta"></div><h2 id="title"></h2><p id="desc"></p><div id="board" aria-live="polite"></div><div class="controls"><button id="start">Start minispil</button><strong id="status" role="status"></strong></div></article>
-<aside class="card"><div class="avatar" aria-hidden="true">🤠</div><h2>Fif</h2><p id="age"></p><div class="progress"><div id="bar"></div></div><p id="progress"></p><button class="secondary" id="editorToggle">Rediger minispil</button></aside></div>
+<aside class="card"><div class="avatar" aria-hidden="true">🤠</div><h2>Monkey</h2><p id="age"></p><div class="progress"><div id="bar"></div></div><p id="progress"></p><button class="secondary" id="editorToggle">Rediger minispil</button></aside></div>
 <section class="card" id="editor" hidden><h2>Rediger minispil</h2><p>Ændringer gemmes i denne browser. Eksportér indholdet for at dele det eller opdatere projektets games.json.</p>
 <label>År <select id="editYear"></select></label><label>Titel <input id="editTitle" maxlength="70"></label>
 <label>Beskrivelse <textarea id="editDesc" maxlength="300"></textarea></label>
 <label>Spiltype <select id="editType"><option value="tap">Find stjerner</option><option value="order">Tal i rækkefølge</option><option value="memory">Vendekort</option><option value="catch">Farvejagt</option></select></label>
 <label>Mål (3–12) <input id="editGoal" type="number" min="3" max="12"></label>
 <div class="controls"><button id="save">Gem ændringer</button><button class="secondary" id="export">Eksportér JSON</button><label class="file">Importér JSON <input id="import" type="file" accept=".json,application/json"></label><button class="secondary" id="reset">Gendan standard</button></div><p id="editStatus" role="status"></p></section>
-<footer>Onkey VS. Fif · 2011–2026</footer>
+<footer>Onkey VS. Monkey · 2011–2026</footer>
 </main><script src="games.js"></script><script src="app.js"></script></body></html>

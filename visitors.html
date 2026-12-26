@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hvem kommer? · Onkey VS. Monkey</title><link rel="stylesheet" href="visitors.css"></head>
+<body><main>
+<nav><a href="index.html">← Spillepladen</a><button id="sound" class="small" aria-pressed="true">🔊 Lyd til</button></nav>
+<header><div class="eyebrow">MINISPIL 1 · BABY-MONKEY</div><h1>Hvem kommer?</h1><p>Se hvem der kommer frem, og tryk på den rigtige person inden for 3 sekunder.</p></header>
+<div class="stage" id="stage" data-expression="curious">
+ <img class="frame curious" src="baby/curious.jpg" alt="">
+ <img class="frame happy" src="baby/happy.jpg" alt="">
+ <img class="frame cry" src="baby/cry.jpg" alt="">
+ <div class="hud"><div>⏱ <strong id="clock">45</strong> sek.</div><div>★ <strong id="score">0</strong> point</div></div>
+ <div id="visitor" class="visitor" hidden><img id="visitorImg" alt=""></div>
+ <div class="countdown" id="countdown"><span id="seconds">3</span></div>
+ <div class="round" id="round">Runde 0 / 15</div>
+ <div class="feedback" id="feedback" role="status">Tryk Start for at spille.</div>
+</div>
+<div class="choices" aria-label="Vælg personen">
+ <button class="choice heidi" data-person="heidi" disabled><span class="portrait"><img src="visitors/heidi.png" alt=""></span><span>Heidi<small>+3 point</small></span></button>
+ <button class="choice mor" data-person="mor" disabled><span class="portrait"><img src="visitors/mor.png" alt=""></span><span>Mor<small>+5 point</small></span></button>
+ <button class="choice onkey" data-person="onkey" disabled><span class="portrait"><img src="visitors/onkey.png" alt=""></span><span>Onkey<small>+8 point</small></span></button>
+</div>
+<div class="actions"><button id="start">Start spil ▶</button><button id="pause" class="small" hidden>Pause</button></div>
+<p class="help">Heidi · Monkey kigger på LEGO &nbsp; | &nbsp; Mor · Monkey er glad &nbsp; | &nbsp; Onkey · Monkey græder</p>
+</main><script src="visitors.js"></script></body></html>

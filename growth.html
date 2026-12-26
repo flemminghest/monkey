@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onkey VS. Fif – animation</title>
+<title>Onkey VS. Monkey – animation</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10152b;color:#fff;font:16px system-ui,sans-serif;display:grid;min-height:100vh;place-items:center}main{width:min(1200px,100%);padding:16px}canvas{width:100%;display:block;border-radius:20px;box-shadow:0 12px 40px #0006}section{display:flex;align-items:center;gap:14px;padding:18px 4px;flex-wrap:wrap}button{background:#ffcf47;color:#231745;border:0;border-radius:30px;font-weight:800;padding:12px 22px;cursor:pointer}input{flex:1;min-width:100px;accent-color:#ffc944}output{min-width:115px;font-weight:700}p{color:#c6cbea;margin:0 4px 12px;font-size:14px}
 </style>
-<main><canvas id="scene" width="1200" height="650"></canvas><section><button id="play">Pause</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tid på tidslinjen"><output id="year"></output></section><p>Fif vokser og rejser sig langs tidslinjen. Onkey dukker op til sidst. Brug skyderen til at se hvert trin.</p></main>
+<main><canvas id="scene" width="1200" height="650"></canvas><section><button id="play">Pause</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tid på tidslinjen"><output id="year"></output></section><p>Monkey vokser og rejser sig langs tidslinjen. Onkey dukker op til sidst. Brug skyderen til at se hvert trin.</p></main>
 <script>
 const c=document.getElementById('scene'),g=c.getContext('2d'),seek=document.getElementById('seek'),play=document.getElementById('play'),year=document.getElementById('year');
 const clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,t)=>a+(b-a)*t, smooth=x=>(x=clamp(x),x*x*(3-2*x));
@@ -63,11 +63,11 @@ head(...p.head,t>.82||man,man);g.restore()
 }
 function draw(t){background();ruler();
 // Title plaque
-g.textAlign='center';g.font='1000 48px system-ui';g.lineWidth=9;g.strokeStyle='#52325b';g.strokeText('Onkey VS. Fif',600,60);g.fillStyle='#ffe267';g.fillText('Onkey VS. Fif',600,60);
+g.textAlign='center';g.font='1000 48px system-ui';g.lineWidth=9;g.strokeStyle='#52325b';g.strokeText('Onkey VS. Monkey',600,60);g.fillStyle='#ffe267';g.fillText('Onkey VS. Monkey',600,60);
 let x=130+850*t,scale=mix(.66,1.32,smooth(t));character(x,440,scale,t);
 let reveal=smooth((t-.88)/.12);if(reveal>0){g.save();g.globalAlpha=reveal;character(1090,440,1.2*reveal,1,true);g.font='800 17px system-ui';g.fillStyle='white';g.strokeStyle='#51335c';g.lineWidth=4;g.strokeText('Onkey',1090,245);g.fillText('Onkey',1090,245);g.restore()}
 let age=Math.min(14,Math.floor(t*14.999)),yr=2012+age;
-round(30,575,255,42,18,'#26214cc9');g.fillStyle='white';g.textAlign='left';g.font='700 18px system-ui';g.fillText('Fif · '+yr+' · '+age+' år',46,602);
+round(30,575,255,42,18,'#26214cc9');g.fillStyle='white';g.textAlign='left';g.font='700 18px system-ui';g.fillText('Monkey · '+yr+' · '+age+' år',46,602);
 year.textContent=yr+' · '+age+' år';
 }
 let t=0,playing=true,last=performance.now(),hold=0;

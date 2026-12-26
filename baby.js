@@ -1,9 +1,9 @@
 'use strict';
 const scene=document.getElementById('scene'),buttons=[...document.querySelectorAll('button[data-state]')],status=document.getElementById('status');
 const expressions={
- curious:['Fif kigger nysgerrigt på klodsen.','Baby-Fif sidder på græsset med en rød klods og kigger nysgerrigt på den.'],
- happy:['Fif smiler glad.','Baby-Fif smiler glad med klodsen i hænderne.'],
- cry:['Fif græder med tårer på kinderne.','Baby-Fif græder med tårer på kinderne og holder klodsen.']
+ curious:['Monkey kigger nysgerrigt på klodsen.','Baby-Monkey sidder på græsset med en rød klods og kigger nysgerrigt på den.'],
+ happy:['Monkey smiler glad.','Baby-Monkey smiler glad med klodsen i hænderne.'],
+ cry:['Monkey græder med tårer på kinderne.','Baby-Monkey græder med tårer på kinderne og holder klodsen.']
 };
 function select(state){
  if(!expressions[state])return;

@@ -28,7 +28,7 @@ function select(year,update=true){
  stop();selected=year;let g=game();
  $('title').textContent=g.title;$('desc').textContent=g.desc;
  $('meta').textContent='ÅR '+year+' · MINISPIL '+(year-2010);
- $('age').textContent=year===2011?'Prolog': 'Fif · cirka '+(year-2012)+' år';
+ $('age').textContent=year===2011?'Prolog': 'Monkey · cirka '+(year-2012)+' år';
  $('board').replaceChildren();let msg=document.createElement('p');msg.textContent='Tryk på Start minispil';$('board').append(msg);
  $('status').textContent=completed.includes(year)?'Gennemført ✓':'';
  $('start').textContent='Start minispil';

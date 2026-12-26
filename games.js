@@ -1,6 +1,6 @@
 // Rediger disse data, eller brug editoren i spillet.
 const DEFAULT_GAMES = [
- [2011,'Fif og klodserne','Se baby-Fifs tre udtryk med LEGO-klodserne.','tap',5],
+ [2011,'Hvem kommer?','Vælg Heidi, Mor eller Onkey inden for tre sekunder.','tap',5],
  [2012,'De første glimt','Tryk på stjernen, hver gang den dukker op.','tap',4],
  [2013,'Farver i orden','Tryk på tallene fra lavest til højest.','order',4],
  [2014,'Vendekort','Find de ens kort to ad gangen.','memory',3],
