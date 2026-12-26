@@ -1,0 +1,32 @@
+# Onkey VS. Monkey
+
+Et redigerbart browserprojekt med 16 år og fire genbrugelige spiltyper. År 2011 er en prolog. Monkey antages født i 2012. Vækstanimationen findes på intro.html.
+
+## Prøv lokalt
+Åbn index.html i en browser. For at teste som hjemmeside kan du køre `python3 -m http.server 8000` i denne mappe og åbne http://localhost:8000.
+
+## Redigering
+Tryk på **Rediger minispil** for at ændre titel, beskrivelse, type og mål. Ændringer gemmes i den aktuelle browsers localStorage, når browseren tillader det. De deles ikke automatisk med andre. Eksportér JSON og importér den i en anden browser for at overføre indholdet.
+
+Projektets fælles standarddata ligger i games.js. For at udgive ændringer til alle, eksportér JSON fra editoren og erstat værdien af DEFAULT_GAMES i games.js med JSON-arrayet. Behold `const DEFAULT_GAMES = ` foran arrayet og afslut med semikolon. Spillere med lokale ændringer skal vælge Gendan standard for at se de nye standarddata. Spilmekanikken ligger i app.js og udseendet i style.css.
+
+## Hosting og deling
+Projektet kræver ingen installation eller build. Git er versionshistorik. GitHub, GitLab eller en anden Git-server kan opbevare projektet. Vercel kan hoste det og automatisk udgive ændringer fra en forbundet Git-gren. Vercel kan også udgive uden Git. Vælg projektmappen som rod og framework Other uden build-kommando.
+
+Et år kan linkes med `?year=2020`. På en anden hjemmeside kan spillet indlejres med en iframe, når hosting og den anden sides sikkerhedsregler tillader det.
+
+```html
+<iframe src="https://DIT-DOMÆNE/?year=2020" title="Onkey VS. Monkey" width="100%" height="850" loading="lazy"></iframe>
+```
+
+For læsning af data fra en anden hjemmesides JavaScript kræves passende CORS-headere på det hostede endpoint. Denne prototype har ingen fælles database, login eller serverbaseret editor. Hvis redigering direkte på den offentlige adresse skal deles med alle, bør der tilføjes en beskyttet editor og database.
+
+## Filer
+- index.html: spil og editor
+- games.js: standardindhold
+- app.js: spilmekanik, redigering og lokal lagring
+- style.css: layout
+- intro.html: vækstanimation
+
+## Fast adresse
+Brug altid https://onkey-vs-monkey.vercel.app til spillet. Se AGENTS.md for instruktioner om fremtidige udgivelser. Vercel-projektet er oprettet uden en Git-forbindelse.
