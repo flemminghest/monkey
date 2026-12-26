@@ -33,3 +33,6 @@ Brug altid https://onkey-vs-monkey.vercel.app til spillet. Se AGENTS.md for inst
 
 ## Spillepladen
 Forsiden viser board.png med klikbare år. board.js styrer brikken og valg af år, og board.css styrer udseendet. Vælg et år og start minispillet. Spil og lokal editor findes på game.html. Billedet kan udskiftes, hvis linealens placering i board.css og board.js justeres til det nye billede.
+
+## Baby-Fif
+Minispil 1 åbner baby.html med tre udtryk. Billederne ligger i baby/, bevægelse og farver i baby.css, og knapperne styres af baby.js.

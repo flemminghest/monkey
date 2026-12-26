@@ -17,7 +17,7 @@ function choose(y,update=true){
  byId('marker').style.left=(5.9+(selected-2011)*89.1/15)+'%';
  byId('label').textContent='ÅR '+selected+' · MINISPIL '+(selected-2010);
  byId('title').textContent=g.title;byId('description').textContent=g.desc;
- byId('launch').href='game.html?year='+selected;
+ byId('launch').href=selected===2011?'baby.html':'game.html?year='+selected;
  byId('prev').disabled=selected===2011;byId('next').disabled=selected===2026;
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected-2011)));
  if(update){try{history.replaceState(null,'','?year='+selected)}catch{}}
